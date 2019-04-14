@@ -61,14 +61,16 @@
 
 ### Dados por emissão da NFSD:
 
-| Informação            	| O.C  	| Descrição                                                                                        	| Ob 	| Tip 	| Tam 	|
-|-----------------------	|-----	|--------------------------------------------------------------------------------------------------	|----	|-----	|-----	|
-| NumeroNfseSubstituída 	| 0-1 	| Número da NFS-e substituída                                                                      	| N  	| N   	| 15  	|
-| MunicipioIncidencia       | 0-1 	| Código (ou CNPJ?) do município onde é a incidência do imposto e que coletará o ISS                | N  	| N   	| 7    	|
-| BaseCalculo      	| 1-1 	| (ValorServicos – ValorDeducoes – DescontoIncondicionado)                                                                                                      	| S  	| N   	| 15,2 	|
-| AliquotaServicos 	| 0-1 	| Alíquota do serviço prestado.                                                                                                                                 	| N  	| N   	| 4,2  	|
-| ValorIss         	| 0-1 	| Valor do ISS devido em R$                                                                                                                                     	| N  	| N   	| 15,2 	|
-| ValorLiquidoNfse 	| 0-1 	| (ValorServicos - ValorPIS – ValorCOFINS – ValorINSS – ValorIR – ValorCSLL – OutrasRetençoes – ValorISSRetido – DescontoIncondicionado – DescontoCondicionado) 	| N  	| N   	| 15,2 	|
+| Informação | O.C | Descrição | Ob | Tip | Tam |
+|---------------------|-----|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----|-----|------|
+| MunicipioIncidencia | 1-1 | Código do município onde é a incidência do imposto e que coletará o ISS | N | N | 7 |
+| ValorServicos | 1-1 | Valor dos serviços em R$ | S | N | 15,2 |
+| BaseCalculo | 1-1 | (ValorServicos – ValorDeducoes – DescontoIncondicionado) | S | N | 15,2 |
+| ItemListaServico | 1-1 | Código do serviço prestado Item da LC 116/2003 | S | C | 5 |
+| ExigibilidadeISS | 1-1 | 1 - Exigível; 2 - Não incidência; 3 - Isenção; 4 - Exportação; 5 - Imunidade; 6 - Exigibilidade Suspensa por Decisão Judicial; 7 - Exigibilidade Suspensa por Processo Administrativo | S | N | 2 |
+| ValorIss | 0-1 | Valor do ISS devido em R$ | N | N | 15,2 |
+
+`[MunicipioIncidencia, ValorServicos, BaseCalculo, ItemListaServico, ExigibilidadeISS, ValorIss]`
 
 
 ## Dados submetidos Off-Chain:
