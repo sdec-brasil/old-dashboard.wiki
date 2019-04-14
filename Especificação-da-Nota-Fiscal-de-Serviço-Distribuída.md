@@ -75,6 +75,59 @@
 
 ## Dados submetidos Off-Chain:
 
+```
+{
+  json: {
+          emissor: addr,
+          prestacao: {
+            competencia: '',
+            valServicos: '',
+            valDeducoes: '',
+            issRetido: '',
+            itemLista: '',
+            discriminacao: '',
+            codTributMunicipio: '',
+            exigibilidadeISS: '',
+            simplesNacional: '',
+            incentivoFiscal: '',
+            respRetencao: '',
+            valPis: '',
+            valCofins: '',
+            valInss: '',
+            valIr: '',
+            valCsll: '',
+            outrasRetencoes: '',
+            valtotalTributos: '',
+            descontoIncond: '',
+            descontoCond: '',
+            codCnae: '',,
+            codNBS: '',
+            numProcesso: '',
+            regimeEspTribut: '',
+          },
+          tomador: {
+            id: '',
+            nif: '',
+            nomeRazao: '',
+            logEnd: '',
+            numEnd: '',
+            compEnd: '',
+            bairroEnd: '',
+            cidadeEnd: '',
+            estadoEnd: '',
+            paisEnd: '',
+            cepEnd: '',
+            email: '',
+            tel: '',
+          },
+          constCivil: {
+            codObra: '',
+            art: '',
+          },
+        },
+  }
+```
+
 ### Valores da NFS-e:
 
 | Informação       	| O.C 	| Descrição                                                                                                                                                     	| Ob 	| Tip 	| Tam  	|
@@ -88,6 +141,7 @@
 
 | Informação                	| O.C 	| Descrição                                                                                                                                                                                  	| Ob 	| Tip 	| Tam  	|
 |---------------------------	|-----	|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|----	|-----	|------	|
+| Emissor               	| 1-1 	| Endereço Público da Empresa que está emitindo a nota                                                                                                                                          	| S  	| C   	| 38    	|
 | Competencia               	| 1-1 	| Dia, mês e ano da prestação de serviço (AAAAMMDD)                                                                                                                                          	| S  	| D   	| 0    	|
 | ValorServicos             	| 1-1 	| Valor dos serviços em R$                                                                                                                                                                   	| S  	| N   	| 15,2 	|
 | ValorDeducoes             	| 0-1 	| Valor das deduções para Redução da Base de Cálculo em R$                                                                                                                                   	| N  	| N   	| 15,2 	|
