@@ -80,9 +80,11 @@
   json: {
           emissor: addr,
           prestacao: {
+            codMunicipioIncidencia: '',
             competencia: '',
             baseCalculo: '',
             aliqServicos: '',
+            codServico: '',
             valIss: '',
             valLiquiNfse: '',
             valServicos: '',
@@ -124,6 +126,11 @@
             email: '',
             tel: '',
           },
+          intermediario: {
+            id: '',
+            nomeRazao: '',
+            cidade: '',
+          },
           constCivil: {
             codObra: '',
             art: '',
@@ -136,43 +143,41 @@
 
 | Informação       	| O.C 	| Descrição                                                                                                                                                     	| Ob 	| Tip 	| Tam  	|
 |------------------	|-----	|---------------------------------------------------------------------------------------------------------------------------------------------------------------	|----	|-----	|------	|
-| BaseCalculo      	| 1-1 	| (ValorServicos – ValorDeducoes – DescontoIncondicionado)                                                                                                      	| S  	| N   	| 15,2 	|
-| AliquotaServicos 	| 0-1 	| Alíquota do serviço prestado.                                                                                                                                 	| N  	| N   	| 4,2  	|
-| ValorIss         	| 0-1 	| Valor do ISS devido em R$                                                                                                                                     	| N  	| N   	| 15,2 	|
-| ValorLiquidoNfse 	| 0-1 	| (ValorServicos - ValorPIS – ValorCOFINS – ValorINSS – ValorIR – ValorCSLL – OutrasRetençoes – ValorISSRetido – DescontoIncondicionado – DescontoCondicionado) 	| N  	| N   	| 15,2 	|
+| baseCalculo      	| 1-1 	| (ValorServicos – ValorDeducoes – DescontoIncondicionado)                                                                                                      	| S  	| N   	| 15,2 	|
+| aliqServicos 	| 0-1 	| Alíquota do serviço prestado.                                                                                                                                 	| N  	| N   	| 4,2  	|
+| valIss         	| 0-1 	| Valor do ISS devido em R$                                                                                                                                     	| N  	| N   	| 15,2 	|
+| valLiquiNfse 	| 0-1 	| (ValorServicos - ValorPIS – ValorCOFINS – ValorINSS – ValorIR – ValorCSLL – OutrasRetençoes – ValorISSRetido – DescontoIncondicionado – DescontoCondicionado) 	| N  	| N   	| 15,2 	|
 
 ### Identificação da Prestação do Serviço:
 
 | Informação                	| O.C 	| Descrição                                                                                                                                                                                  	| Ob 	| Tip 	| Tam  	|
 |---------------------------	|-----	|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|----	|-----	|------	|
-| Emissor               	| 1-1 	| Endereço Público da Empresa que está emitindo a nota                                                                                                                                          	| S  	| C   	| 38    	|
-| Competencia               	| 1-1 	| Dia, mês e ano da prestação de serviço (AAAAMMDD)                                                                                                                                          	| S  	| D   	| 0    	|
-| ValorServicos             	| 1-1 	| Valor dos serviços em R$                                                                                                                                                                   	| S  	| N   	| 15,2 	|
-| ValorDeducoes             	| 0-1 	| Valor das deduções para Redução da Base de Cálculo em R$                                                                                                                                   	| N  	| N   	| 15,2 	|
-| ValorPis                  	| 0-1 	| Valor da retenção do PIS em R$ Informação declaratória                                                                                                                                     	| N  	| N   	| 15,2 	|
-| ValorCofins               	| 0-1 	| Valor da retenção do CONFINS em R$ Informação declaratória                                                                                                                                 	| N  	| N   	| 15,2 	|
-| ValorInss                 	| 0-1 	| Valor da retenção do INSS em R$ Informação declaratória                                                                                                                                    	| N  	| N   	| 15,2 	|
-| ValorIr                   	| 0-1 	| Valor da retenção do IR em R$ Informação declaratória                                                                                                                                      	| N  	| N   	| 15,2 	|
-| ValorCsll                 	| 0-1 	| Valor da retenção do CSLL em R$ Informação declaratória                                                                                                                                    	| N  	| N   	| 15,2 	|
-| OutrasRetencoes           	| 0-1 	| Outras retenções na Fonte. Informação declaratória                                                                                                                                         	| N  	| N   	| 15,2 	|
-| ValTotTributos            	| 0-1 	| Valor total aproximado dos tributos federais, estaduais e municipais, em conformidade com o artigo 1o da Lei no 12.741/2012                                                                	| N  	| N   	| 15,2 	|
-| ValorIss                  	| 0-1 	| Valor do ISS devido em R$                                                                                                                                                                  	| N  	| N   	| 15,2 	|
-| Alíquota                  	| 0-1 	| Alíquota do serviço prestado                                                                                                                                                               	| N  	| N   	| 15,2 	|
-| DescontoIncondicionado    	| 0-1 	| Valor do desconto incondicionado                                                                                                                                                           	| N  	| N   	| 15,2 	|
-| DescontoCondicionado      	| 0-1 	| Valor do desconto condicionado                                                                                                                                                             	| N  	| N   	| 15,2 	|
-| IssRetido                 	| 1-1 	| 1 – Sim; 2 – Não                                                                                                                                                                           	| S  	| N   	| 1    	|
-| ResponsavelRetencao       	| 0-1 	| Informado somente se IssRetido igual a “1 – Sim” A opção “2 – Intermediário” somente poderá ser selecionada se “CpfCnpjIntermediario” informado. 1 – Tomador; 2 – Intermediário            	| N  	| N   	| 1    	|
-| ItemListaServico          	| 1-1 	| Código do serviço prestado Item da LC 116/2003                                                                                                                                             	| S  	| C   	| 5    	|
-| CodigoCnae                	| 0-1 	| CNAE                                                                                                                                                                                       	| N  	| N   	| 7    	|
-| CodigoTributacaoMunicípio 	| 0-1 	| Código do serviço prestado próprio do município                                                                                                                                            	| N  	| C   	| 20   	|
-| CodigoNBS                 	| 0-1 	| Código NBS                                                                                                                                                                                 	| N  	| C   	| 9    	|
-| Discriminacao             	| 1-1 	| Discriminação dos serviços                                                                                                                                                                 	| S  	| C   	| 2000 	|
-| MunicipioPrestacaoServico 	| 1-1 	| Código do município onde o serviço foi prestado (tabela do IBGE), se exterior colocar 9999999                                                                                              	| S  	| N   	| 7    	|
-| PaisPrestacaoServico      	| 0-1 	| Código do país onde o serviço foi prestado (Tabela do BACEN). Preencher somente se MunicipioPrestacaoServico igual 9999999                                                                 	| N  	| N   	| 4    	|
-| ExigibilidadeISS          	| 1-1 	| 1 - Exigível; 2 - Não incidência; 3 - Isenção; 4 - Exportação; 5 - Imunidade; 6 - Exigibilidade Suspensa por Decisão Judicial; 7 - Exigibilidade Suspensa por Processo Administrativo      	| S  	| N   	| 2    	|
-| MunicipioIncidencia       	| 0-1 	| Código do município onde é a incidência do imposto (Tabela do IBGE)                                                                                                                        	| N  	| N   	| 7    	|
-| NumeroProcesso            	| 0-1 	| Número do processo judicial ou administrativo de suspensão da exigibilidade. Obrigatório e informado somente quando declarada a suspensão da exigibilidade do tributo                      	| N  	| C   	| 30   	|
-| RegimeEspecialTributacao  	| 0-1 	| 1 – Microempresa Municipal; 2 – Estimativa; 3 – Sociedade de Profissionais; 4 – Cooperativa; 5 – Microempresário Individual (MEI); 6 – Microempresário e Empresa de Pequeno Porte (ME EPP) 	| N  	| N   	| 2    	|
+| emissor               	| 1-1 	| Endereço Público da Empresa que está emitindo a nota                                                                                                                                          	| S  	| C   	| 38    	|
+| competencia               	| 1-1 	| Dia, mês e ano da prestação de serviço (AAAAMMDD)                                                                                                                                          	| S  	| D   	| 0    	|
+| valServicos             	| 1-1 	| Valor dos serviços em R$                                                                                                                                                                   	| S  	| N   	| 15,2 	|
+| valDeducoes             	| 0-1 	| Valor das deduções para Redução da Base de Cálculo em R$                                                                                                                                   	| N  	| N   	| 15,2 	|
+| valPis                  	| 0-1 	| Valor da retenção do PIS em R$ Informação declaratória                                                                                                                                     	| N  	| N   	| 15,2 	|
+| valCofins               	| 0-1 	| Valor da retenção do CONFINS em R$ Informação declaratória                                                                                                                                 	| N  	| N   	| 15,2 	|
+| valInss                 	| 0-1 	| Valor da retenção do INSS em R$ Informação declaratória                                                                                                                                    	| N  	| N   	| 15,2 	|
+| valIr                   	| 0-1 	| Valor da retenção do IR em R$ Informação declaratória                                                                                                                                      	| N  	| N   	| 15,2 	|
+| valCsll                 	| 0-1 	| Valor da retenção do CSLL em R$ Informação declaratória                                                                                                                                    	| N  	| N   	| 15,2 	|
+| outrasRetencoes           	| 0-1 	| Outras retenções na Fonte. Informação declaratória                                                                                                                                         	| N  	| N   	| 15,2 	|
+| valtotalTributos            	| 0-1 	| Valor total aproximado dos tributos federais, estaduais e municipais, em conformidade com o artigo 1o da Lei no 12.741/2012                                                                	| N  	| N   	| 15,2 	|
+| valIss                  	| 0-1 	| Valor do ISS devido em R$                                                                                                                                                                  	| N  	| N   	| 15,2 	|
+| aliqServicos                  	| 0-1 	| Alíquota do serviço prestado                                                                                                                                                               	| N  	| N   	| 15,2 	|
+| descontoIncond    	| 0-1 	| Valor do desconto incondicionado                                                                                                                                                           	| N  	| N   	| 15,2 	|
+| descontoCond      	| 0-1 	| Valor do desconto condicionado                                                                                                                                                             	| N  	| N   	| 15,2 	|
+| issRetido                 	| 1-1 	| 1 – Sim; 2 – Não                                                                                                                                                                           	| S  	| N   	| 1    	|
+| respRetencao       	| 0-1 	| Informado somente se IssRetido igual a “1 – Sim” A opção “2 – Intermediário” somente poderá ser selecionada se “CpfCnpjIntermediario” informado. 1 – Tomador; 2 – Intermediário            	| N  	| N   	| 1    	|
+| itemLista          	| 1-1 	| Código do serviço prestado Item da LC 116/2003                                                                                                                                             	| S  	| C   	| 5    	|
+| codCnae                	| 0-1 	| CNAE                                                                                                                                                                                       	| N  	| N   	| 7    	|
+| codServico 	| 0-1 	| Código do serviço prestado próprio do município                                                                                                                                            	| N  	| C   	| 20   	|
+| codNBS                 	| 0-1 	| Código NBS                                                                                                                                                                                 	| N  	| C   	| 9    	|
+| discriminacao             	| 1-1 	| Discriminação dos serviços                                                                                                                                                                 	| S  	| C   	| 2000 	|
+| exigibilidadeISS          	| 1-1 	| 1 - Exigível; 2 - Não incidência; 3 - Isenção; 4 - Exportação; 5 - Imunidade; 6 - Exigibilidade Suspensa por Decisão Judicial; 7 - Exigibilidade Suspensa por Processo Administrativo      	| S  	| N   	| 2    	|
+| codMunicipioIncidencia       	| 0-1 	| Código do município onde é a incidência do imposto (Tabela do IBGE)                                                                                                                        	| N  	| N   	| 7    	|
+| numProcesso            	| 0-1 	| Número do processo judicial ou administrativo de suspensão da exigibilidade. Obrigatório e informado somente quando declarada a suspensão da exigibilidade do tributo                      	| N  	| C   	| 30   	|
+| regimeEspTribut  	| 0-1 	| 1 – Microempresa Municipal; 2 – Estimativa; 3 – Sociedade de Profissionais; 4 – Cooperativa; 5 – Microempresário Individual (MEI); 6 – Microempresário e Empresa de Pequeno Porte (ME EPP) 	| N  	| N   	| 2    	|
 | OptanteSimplesNacional    	| 1-1 	| 1 – Sim; 2 – Não                                                                                                                                                                           	| S  	| N   	| 1    	|
 | IncentivoFiscal           	| 1-1 	| 1 – Sim; 2 – Não                                                                                                                                                                           	| S  	| N   	| 1    	|
 
@@ -180,36 +185,34 @@
 
 | Informação                 	| O.C 	| Descrição                                                                                                           	| Ob 	| Tip 	| Tam 	|
 |----------------------------	|-----	|---------------------------------------------------------------------------------------------------------------------	|----	|-----	|-----	|
-| CpfCnpjTomador             	| 0-1 	| CPF/CNPJ do tomador do serviço. Obrigatório para CNPJ                                                               	| N  	| C   	| 14  	|
-| InscricaoMunicipalTomador  	| 0-1 	| Este elemento só deverá ser preenchido para tomadores cadastrados no município.                                     	| N  	| C   	| 15  	|
-| NifTomador                 	| 0-1 	| Este elemento só deverá ser preenchido para tomadores não residentes no Brasil                                      	| N  	| C   	| 40  	|
-| RazaoSocialTomador         	| 0-1 	| Nome / Razão Social do tomador                                                                                      	| N  	| C   	| 150 	|
-| EnderecoTomador            	| 0-1 	| Tipo e nome do logradouro (Av.., Rua..., ...)                                                                       	| N  	| C   	| 125 	|
-| NumeroEnderecoTomador      	| 0-1 	| Número do Imóvel                                                                                                    	| N  	| C   	| 10  	|
-| ComplementoEnderecoTomador 	| 0-1 	| Complemento do endereço do tomador                                                                                  	| N  	| C   	| 60  	|
-| BairroTomador              	| 0-1 	| Bairro do tomador                                                                                                   	| N  	| C   	| 60  	|
-| CidadeTomador              	| 0-1 	| Código do município onde o tomador está estabelecido (Tabela do IBGE)                                               	| N  	| N   	| 7   	|
-| UFTomador                  	| 0-1 	| Sigla da unidade da federação do tomador                                                                            	| N  	| C   	| 2   	|
-| PaisTomador                	| 0-1 	| Código do país onde o tomador está estabelecido (Tabela do BACEN). Preencher somente se CidadeTomador igual 9999999 	| N  	| N   	| 4   	|
-| CepTomador                 	| 0-1 	| Número do CEP                                                                                                       	| N  	| C   	| 8   	|
-| EmailTomador               	| 0-1 	| E-mail do tomador                                                                                                   	| N  	| C   	| 80  	|
-| TelefoneTomador            	| 0-1 	| Número do telefone do tomador                                                                                       	| N  	| C   	| 20  	|
+| id             	| 0-1 	| CPF/CNPJ do tomador do serviço. Obrigatório para CNPJ                                                               	| N  	| C   	| 14  	|
+| nif                 	| 0-1 	| Este elemento só deverá ser preenchido para tomadores não residentes no Brasil                                      	| N  	| C   	| 40  	|
+| nomeRazao         	| 0-1 	| Nome / Razão Social do tomador                                                                                      	| N  	| C   	| 150 	|
+| logEnd            	| 0-1 	| Tipo e nome do logradouro (Av.., Rua..., ...)                                                                       	| N  	| C   	| 125 	|
+| numEnd      	| 0-1 	| Número do Imóvel                                                                                                    	| N  	| C   	| 10  	|
+| compEnd 	| 0-1 	| Complemento do endereço do tomador                                                                                  	| N  	| C   	| 60  	|
+| bairroEnd              	| 0-1 	| Bairro do tomador                                                                                                   	| N  	| C   	| 60  	|
+| cidadeEnd              	| 0-1 	| Código do município onde o tomador está estabelecido (Tabela do IBGE)                                               	| N  	| N   	| 7   	|
+| estadoEnd                  	| 0-1 	| Sigla da unidade da federação do tomador                                                                            	| N  	| C   	| 2   	|
+| paisEnd                	| 0-1 	| Código do país onde o tomador está estabelecido (Tabela do BACEN). Preencher somente se CidadeTomador igual 9999999 	| N  	| N   	| 4   	|
+| cepEnd                 	| 0-1 	| Número do CEP                                                                                                       	| N  	| C   	| 8   	|
+| email               	| 0-1 	| E-mail do tomador                                                                                                   	| N  	| C   	| 80  	|
+| tel            	| 0-1 	| Número do telefone do tomador                                                                                       	| N  	| C   	| 20  	|
 
 ### Identificação do Intermediário do Serviço:
 
 | Informação                      	| O.C 	| Descrição                                                                   	| Ob 	| Tip 	| Tam 	|
 |---------------------------------	|-----	|-----------------------------------------------------------------------------	|----	|-----	|-----	|
-| CpfCnpjIntermediario            	| 0-1 	| Número do CPF/CNPJ do intermediário do serviço                              	| N  	| C   	| 14  	|
-| InscricaoMunicipalIntermediario 	| 0-1 	| Número da inscrição municipal do intermediário do serviço                   	| N  	| C   	| 15  	|
-| RazaoSocialIntermediario        	| 0-1 	| Nome ou Razão Social de intermediário do serviço                            	| N  	| C   	| 150 	|
-| CidadeIntermediario             	| 0-1 	| Código do município onde o intermediário está estabelecido (Tabela do IBGE) 	| N  	| N   	| 7   	|
+| id            	| 0-1 	| Número do CPF/CNPJ do intermediário do serviço                              	| N  	| C   	| 14  	|
+| nomeRazao        	| 0-1 	| Nome ou Razão Social de intermediário do serviço                            	| N  	| C   	| 150 	|
+| cidade             	| 0-1 	| Código do município onde o intermediário está estabelecido (Tabela do IBGE) 	| N  	| N   	| 7   	|
 
 ### Detalhamento Específico da Construção Civil:
 
 | Informação   	| O.C 	| Descrição                                     	| Ob 	| Tip 	| Tam 	|
 |--------------	|-----	|-----------------------------------------------	|----	|-----	|-----	|
-| CodigodaObra 	| 0-1 	| Número da matricula CEI da obra ou da empresa 	| N  	| C   	| 30  	|
-| Art          	| 0-1 	| Número da ART                                 	| N  	| C   	| 30  	|
+| codObra 	| 0-1 	| Número da matricula CEI da obra ou da empresa 	| N  	| C   	| 30  	|
+| art          	| 0-1 	| Número da ART                                 	| N  	| C   	| 30  	|
 
 ## Dados extraídos da Blockchain que complementam a NFSD:
 
