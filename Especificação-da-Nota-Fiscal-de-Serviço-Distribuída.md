@@ -81,6 +81,10 @@
           emissor: addr,
           prestacao: {
             competencia: '',
+            baseCalculo: '',
+            aliqServicos: '',
+            valIss: '',
+            valLiquiNfse: '',
             valServicos: '',
             valDeducoes: '',
             issRetido: '',
