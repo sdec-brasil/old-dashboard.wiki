@@ -20,40 +20,40 @@
 
 | Informação                   	| O.C 	| Descrição                                                                                                             	| Ob 	| Tip 	| Tam 	|
 |------------------------------	|-----	|-----------------------------------------------------------------------------------------------------------------------	|----	|-----	|-----	|
-| razaoSocial         	| 1-1 	| Razão Social do prestador do serviço                                                                                  	| S  	| C   	| 150 	|
-| nomeFantasia        	| 0-1 	| Nome Fantasia do prestador do serviço                                                                                 	| N  	| C   	| 60  	|
-| logradouroEndereco            	| 1-1 	| Tipo e nome do logradouro (Av.., Rua..., ...)                                                                         	| S  	| C   	| 125 	|
-| numeroEndereco      	| 1-1 	| Número do imóvel                                                                                                      	| S  	| C   	| 10  	|
-| complementoEndereco 	| 0-1 	| Complemento do endereço do prestador                                                                                  	| N  	| C   	| 60  	|
-| bairroEndereco              	| 1-1 	| Bairro do prestador                                                                                                   	| S  	| C   	| 60  	|
-| cidadeEndereco              	| 1-1 	| Código do município do estabelecimento prestador do serviço (Tabela do IBGE)                                          	| S  	| N   	| 7   	|
-| estadoEndereco                  	| 1-1 	| Sigla da unidade da federação do prestador                                                                            	| S  	| C   	| 2   	|
-| paisEndereco                	| 0-1 	| Código do país onde o tomador está estabelecido (Tabela do BACEN). Preencher somente se CidadePrestador igual 9999999 	| N  	| N   	| 4   	|
-| cepEndereco                 	| 1-1 	| Número do CEP                                                                                                         	| S  	| C   	| 8   	|
+| razao         	| 1-1 	| Razão Social do prestador do serviço                                                                                  	| S  	| C   	| 150 	|
+| fantasia        	| 0-1 	| Nome Fantasia do prestador do serviço                                                                                 	| N  	| C   	| 60  	|
+| logEnd            	| 1-1 	| Tipo e nome do logradouro (Av.., Rua..., ...)                                                                         	| S  	| C   	| 125 	|
+| numEnd      	| 1-1 	| Número do imóvel                                                                                                      	| S  	| C   	| 10  	|
+| compEnd 	| 0-1 	| Complemento do endereço do prestador                                                                                  	| N  	| C   	| 60  	|
+| bairroEnd              	| 1-1 	| Bairro do prestador                                                                                                   	| S  	| C   	| 60  	|
+| cidadeEnd              	| 1-1 	| Código do município do estabelecimento prestador do serviço (Tabela do IBGE)                                          	| S  	| N   	| 7   	|
+| estadoEnd                  	| 1-1 	| Sigla da unidade da federação do prestador                                                                            	| S  	| C   	| 2   	|
+| paisEnd                	| 0-1 	| Código do país onde o tomador está estabelecido (Tabela do BACEN). Preencher somente se CidadePrestador igual 9999999 	| N  	| N   	| 4   	|
+| cepEnd                 	| 1-1 	| Número do CEP                                                                                                         	| S  	| C   	| 8   	|
 | email               	| 0-1 	| E-mail do prestador                                                                                                   	| N  	| C   	| 80  	|
-| telefone            	| 0-1 	| Número do telefone do prestador                                                                                       	| N  	| C   	| 20  	|
+| tel            	| 0-1 	| Número do telefone do prestador                                                                                       	| N  	| C   	| 20  	|
 | tipoId            	| 1-1 	| 1 - Para CPF, 2 - Para CNPJ                                                                            	| S  	| C   	| 1  	|
-| identificacao            	| 1-1 	| Número do CPF/CNPJ do Prestador do Serviço                                                                            	| S  	| C   	| 14  	|
-| enderecoBlockchain            	| 1-1 	| Endereço Público da Empresa no Sistema para emissão de NFSD                                                                            	| S  	| C   	| 38  	|
+| id            	| 1-1 	| Número do CPF/CNPJ do Prestador do Serviço                                                                            	| S  	| C   	| 14  	|
+| endBlock            	| 1-1 	| Endereço Público da Empresa no Sistema para emissão de NFSD                                                                            	| S  	| C   	| 38  	|
 
 ```
 {
   "json": {
-    "razaoSocial": "",
-    "nomeFantasia": "",
+    "razao": "",
+    "fantasia": "",
     "tipoId": "",
-    "identificacao": "",
-    "logradouroEndereco": "",
-    "numeroEndereco": "",
-    "complementoEndereco": "",
-    "bairroEndereco": "",
-    "cidadeEndereco": "",
-    "estadoEndereco": "",
-    "paisEndereco": "",
+    "id": "",
+    "logEnd": "",
+    "numEnd": "",
+    "compEnd": "",
+    "bairroEnd": "",
+    "cidadeEnd": "",
+    "estadoEnd": "",
+    "paisEnd": "",
     "cepEndereco": "",
     "email": "",
-    "telefone": "",
-    "enderecoBlockchain": ""
+    "tel": "",
+    "endBlock": ""
   }
 }
 ```
