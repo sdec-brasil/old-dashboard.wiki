@@ -50,7 +50,7 @@
     "cidadeEnd": "",
     "estadoEnd": "",
     "paisEnd": "",
-    "cepEndereco": "",
+    "cepEnd": "",
     "email": "",
     "tel": "",
     "endBlock": ""
