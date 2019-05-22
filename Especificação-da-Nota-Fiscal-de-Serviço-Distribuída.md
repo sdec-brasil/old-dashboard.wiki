@@ -32,8 +32,8 @@
 | cepEnd                 	| 1-1 	| Número do CEP                                                                                                         	| S  	| C   	| 8   	|
 | email               	| 0-1 	| E-mail do prestador                                                                                                   	| N  	| C   	| 80  	|
 | tel            	| 0-1 	| Número do telefone do prestador                                                                                       	| N  	| C   	| 20  	|
-| tipoId            	| 1-1 	| 1 - Para CPF, 2 - Para CNPJ                                                                            	| S  	| C   	| 1  	|
-| id            	| 1-1 	| Número do CPF/CNPJ do Prestador do Serviço                                                                            	| S  	| C   	| 14  	|
+| tipoIdentificacao    	| 1-1 	| 1 - Para CPF, 2 - Para CNPJ                                                                            	| S  	| C   	| 1  	|
+| identificacao        	| 1-1 	| Número do CPF/CNPJ do Prestador do Serviço                                                                            	| S  	| C   	| 14  	|
 | endBlock            	| 1-1 	| Endereço Público da Empresa no Sistema para emissão de NFSD                                                                            	| S  	| C   	| 38  	|
 
 ```
@@ -41,8 +41,8 @@
   "json": {
     "razao": "",
     "fantasia": "",
-    "tipoId": "",
-    "id": "",
+    "tipoIdentificacao": "",
+    "identificacao": "",
     "logEnd": "",
     "numEnd": "",
     "compEnd": "",
@@ -112,7 +112,7 @@
       "regimeEspTribut":""
     },
     "tomador":{
-      "id":"",
+      "identificacao":"",
       "nif":"",
       "nomeRazao":"",
       "logEnd":"",
@@ -127,7 +127,7 @@
       "tel":""
     },
     "intermediario":{
-      "id":"",
+      "identificacao":"",
       "nomeRazao":"",
       "cidade":""
     },
@@ -185,7 +185,7 @@
 
 | Informação                 	| O.C 	| Descrição                                                                                                           	| Ob 	| Tip 	| Tam 	|
 |----------------------------	|-----	|---------------------------------------------------------------------------------------------------------------------	|----	|-----	|-----	|
-| id             	| 0-1 	| CPF/CNPJ do tomador do serviço. Obrigatório para CNPJ                                                               	| N  	| C   	| 14  	|
+| identificacao        	| 0-1 	| CPF/CNPJ do tomador do serviço. Obrigatório para CNPJ                                                               	| N  	| C   	| 14  	|
 | nif                 	| 0-1 	| Este elemento só deverá ser preenchido para tomadores não residentes no Brasil                                      	| N  	| C   	| 40  	|
 | nomeRazao         	| 0-1 	| Nome / Razão Social do tomador                                                                                      	| N  	| C   	| 150 	|
 | logEnd            	| 0-1 	| Tipo e nome do logradouro (Av.., Rua..., ...)                                                                       	| N  	| C   	| 125 	|
@@ -203,7 +203,7 @@
 
 | Informação                      	| O.C 	| Descrição                                                                   	| Ob 	| Tip 	| Tam 	|
 |---------------------------------	|-----	|-----------------------------------------------------------------------------	|----	|-----	|-----	|
-| id            	| 0-1 	| Número do CPF/CNPJ do intermediário do serviço                              	| N  	| C   	| 14  	|
+| identificacao        	| 0-1 	| Número do CPF/CNPJ do intermediário do serviço                              	| N  	| C   	| 14  	|
 | nomeRazao        	| 0-1 	| Nome ou Razão Social de intermediário do serviço                            	| N  	| C   	| 150 	|
 | cidade             	| 0-1 	| Código do município onde o intermediário está estabelecido (Tabela do IBGE) 	| N  	| N   	| 7   	|
 
