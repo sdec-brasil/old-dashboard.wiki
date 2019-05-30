@@ -13,6 +13,8 @@
 | B     	| Tipo        	| Tipo Booleano                                                             	
 | Tam   	| Tamanho     	| Quantidade máxima de caracteres ou precisão numérica, a depender do tipo 	|
 
+**Valores Monetários:** todos os valores monetários dessa API são referentes a moeda brasileira (real), e são guardados em centavos. Portanto, se deseja-se passar o valor de R$150,00, deve-se passar 15000 para a API.
+
 ## Dados submetidos On-Chain:
 
 ### Dados de ocorrência única pertencentes a um endereço público:
@@ -65,11 +67,11 @@
 | Informação | O.C | Descrição | Ob | Tip | Tam |
 |---------------------|-----|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----|-----|------|
 | MunicipioIncidencia | 1-1 | Código do município onde é a incidência do imposto e que coletará o ISS | N | N | 7 |
-| ValorServicos | 1-1 | Valor dos serviços em R$ | S | N | 15,2 |
-| BaseCalculo | 1-1 | (ValorServicos – ValorDeducoes – DescontoIncondicionado) | S | N | 15,2 |
+| ValorServicos | 1-1 | Valor dos serviços em centavos | S | N | 15,2 |
+| BaseCalculo | 1-1 | (ValorServicos – ValorDeducoes – DescontoIncondicionado) em centavos | S | N | 15,2 |
 | ItemListaServico | 1-1 | Código do serviço prestado Item da LC 116/2003 | S | C | 5 |
 | ExigibilidadeISS | 1-1 | 1 - Exigível; 2 - Não incidência; 3 - Isenção; 4 - Exportação; 5 - Imunidade; 6 - Exigibilidade Suspensa por Decisão Judicial; 7 - Exigibilidade Suspensa por Processo Administrativo | S | N | 2 |
-| ValorIss | 0-1 | Valor do ISS devido em R$ | N | N | 15,2 |
+| ValorIss | 0-1 | Valor do ISS devido em centavos | N | N | 15,2 |
 
 `[MunicipioIncidencia, ValorServicos, BaseCalculo, ItemListaServico, ExigibilidadeISS, ValorIss]`
 
@@ -144,10 +146,10 @@
 
 | Informação       	| O.C 	| Descrição                                                                                                                                                     	| Ob 	| Tip 	| Tam  	|
 |------------------	|-----	|---------------------------------------------------------------------------------------------------------------------------------------------------------------	|----	|-----	|------	|
-| baseCalculo      	| 1-1 	| (ValorServicos – ValorDeducoes – DescontoIncondicionado)                                                                                                      	| S  	| N   	| 15,2 	|
+| baseCalculo      	| 1-1 	| (ValorServicos – ValorDeducoes – DescontoIncondicionado) em centavos                     	| S  	| N   	| 15,2 	|
 | aliqServicos 	| 0-1 	| Alíquota do serviço prestado.                                                                                                                                 	| N  	| N   	| 4,2  	|
-| valIss         	| 0-1 	| Valor do ISS devido em R$                                                                                                                                     	| N  	| N   	| 15,2 	|
-| valLiquiNfse 	| 0-1 	| (ValorServicos - ValorPIS – ValorCOFINS – ValorINSS – ValorIR – ValorCSLL – OutrasRetençoes – ValorISSRetido – DescontoIncondicionado – DescontoCondicionado) 	| N  	| N   	| 15,2 	|
+| valIss         	| 0-1 	| Valor do ISS devido em centavos                                                                                                                                     	| N  	| N   	| 15,2 	|
+| valLiquiNfse 	| 0-1 	| (ValorServicos - ValorPIS – ValorCOFINS – ValorINSS – ValorIR – ValorCSLL – OutrasRetençoes – ValorISSRetido – DescontoIncondicionado – DescontoCondicionado) em centavos 	| N  	| N   	| 15,2 	|
 
 ### Identificação da Prestação do Serviço:
 
@@ -155,16 +157,16 @@
 |---------------------------	|-----	|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|----	|-----	|------	|
 | emissor               	| 1-1 	| Endereço Público da Empresa que está emitindo a nota                                                                                                                                          	| S  	| C   	| 38    	|
 | competencia               	| 1-1 	| Dia, mês e ano da prestação de serviço (AAAAMMDD)                                                                                                                                          	| S  	| D   	| 0    	|
-| valServicos             	| 1-1 	| Valor dos serviços em R$                                                                                                                                                                   	| S  	| N   	| 15,2 	|
-| valDeducoes             	| 0-1 	| Valor das deduções para Redução da Base de Cálculo em R$                                                                                                                                   	| N  	| N   	| 15,2 	|
-| valPis                  	| 0-1 	| Valor da retenção do PIS em R$ Informação declaratória                                                                                                                                     	| N  	| N   	| 15,2 	|
-| valCofins               	| 0-1 	| Valor da retenção do CONFINS em R$ Informação declaratória                                                                                                                                 	| N  	| N   	| 15,2 	|
-| valInss                 	| 0-1 	| Valor da retenção do INSS em R$ Informação declaratória                                                                                                                                    	| N  	| N   	| 15,2 	|
-| valIr                   	| 0-1 	| Valor da retenção do IR em R$ Informação declaratória                                                                                                                                      	| N  	| N   	| 15,2 	|
-| valCsll                 	| 0-1 	| Valor da retenção do CSLL em R$ Informação declaratória                                                                                                                                    	| N  	| N   	| 15,2 	|
+| valServicos             	| 1-1 	| Valor dos serviços em centavos                                                                                                                                                                   	| S  	| N   	| 15,2 	|
+| valDeducoes             	| 0-1 	| Valor das deduções para Redução da Base de Cálculo em centavos                                                                                                                                   	| N  	| N   	| 15,2 	|
+| valPis                  	| 0-1 	| Valor da retenção do PIS em centavos Informação declaratória                                                                                                                                     	| N  	| N   	| 15,2 	|
+| valCofins               	| 0-1 	| Valor da retenção do CONFINS em centavos Informação declaratória                                                                                                                                 	| N  	| N   	| 15,2 	|
+| valInss                 	| 0-1 	| Valor da retenção do INSS em centavos Informação declaratória                                                                                                                                    	| N  	| N   	| 15,2 	|
+| valIr                   	| 0-1 	| Valor da retenção do IR em centavos Informação declaratória                                                                                                                                      	| N  	| N   	| 15,2 	|
+| valCsll                 	| 0-1 	| Valor da retenção do CSLL em centavos Informação declaratória                                                                                                                                    	| N  	| N   	| 15,2 	|
 | outrasRetencoes           	| 0-1 	| Outras retenções na Fonte. Informação declaratória                                                                                                                                         	| N  	| N   	| 15,2 	|
-| valtotalTributos            	| 0-1 	| Valor total aproximado dos tributos federais, estaduais e municipais, em conformidade com o artigo 1o da Lei no 12.741/2012                                                                	| N  	| N   	| 15,2 	|
-| valIss                  	| 0-1 	| Valor do ISS devido em R$                                                                                                                                                                  	| N  	| N   	| 15,2 	|
+| valtotalTributos            	| 0-1 	| Valor total aproximado dos tributos federais, estaduais e municipais, em conformidade com o artigo 1o da Lei no 12.741/2012 (em centavos)             	| N  	| N   	| 15,2 	|
+| valIss                  	| 0-1 	| Valor do ISS devido em centavos                                                                                                                                                                  	| N  	| N   	| 15,2 	|
 | aliqServicos                  	| 0-1 	| Alíquota do serviço prestado                                                                                                                                                               	| N  	| N   	| 15,2 	|
 | descontoIncond    	| 0-1 	| Valor do desconto incondicionado                                                                                                                                                           	| N  	| N   	| 15,2 	|
 | descontoCond      	| 0-1 	| Valor do desconto condicionado                                                                                                                                                             	| N  	| N   	| 15,2 	|
