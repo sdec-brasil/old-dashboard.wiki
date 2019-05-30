@@ -9,7 +9,8 @@
 | N     	| Tipo        	| Tipo número                                                              	|
 | C     	| Tipo        	| Tipo caracteres                                                          	|
 | DT    	| Tipo        	| Tipo Data/Hora                                                           	|
-| D     	| Tipo        	| Tipo Data                                                                	|
+| D     	| Tipo        	| Tipo Data        
+| B     	| Tipo        	| Tipo Booleano                                                             	
 | Tam   	| Tamanho     	| Quantidade máxima de caracteres ou precisão numérica, a depender do tipo 	|
 
 ## Dados submetidos On-Chain:
@@ -167,7 +168,7 @@
 | aliqServicos                  	| 0-1 	| Alíquota do serviço prestado                                                                                                                                                               	| N  	| N   	| 15,2 	|
 | descontoIncond    	| 0-1 	| Valor do desconto incondicionado                                                                                                                                                           	| N  	| N   	| 15,2 	|
 | descontoCond      	| 0-1 	| Valor do desconto condicionado                                                                                                                                                             	| N  	| N   	| 15,2 	|
-| issRetido                 	| 1-1 	| 1 – Sim; 2 – Não                                                                                                                                                                           	| S  	| N   	| 1    	|
+| issRetido                 	| 1-1 	| true – ISS foi retido; false – ISS não foi retido                                                                                                                                                                           	| S  	| B   	| 1    	|
 | respRetencao       	| 0-1 	| Informado somente se IssRetido igual a “1 – Sim” A opção “2 – Intermediário” somente poderá ser selecionada se “CpfCnpjIntermediario” informado. 1 – Tomador; 2 – Intermediário            	| N  	| N   	| 1    	|
 | itemLista          	| 1-1 	| Código do serviço prestado Item da LC 116/2003                                                                                                                                             	| S  	| C   	| 5    	|
 | codCnae                	| 0-1 	| CNAE                                                                                                                                                                                       	| N  	| N   	| 7    	|
@@ -178,8 +179,8 @@
 | codTributMunicipio       	| 0-1 	| Código do município onde é a incidência do imposto (Tabela do IBGE)                                                                                                                        	| N  	| N   	| 7    	|
 | numProcesso            	| 0-1 	| Número do processo judicial ou administrativo de suspensão da exigibilidade. Obrigatório e informado somente quando declarada a suspensão da exigibilidade do tributo                      	| N  	| C   	| 30   	|
 | regimeEspTribut  	| 0-1 	| 1 – Microempresa Municipal; 2 – Estimativa; 3 – Sociedade de Profissionais; 4 – Cooperativa; 5 – Microempresário Individual (MEI); 6 – Microempresário e Empresa de Pequeno Porte (ME EPP) 	| N  	| N   	| 2    	|
-| OptanteSimplesNacional    	| 1-1 	| 1 – Sim; 2 – Não                                                                                                                                                                           	| S  	| N   	| 1    	|
-| IncentivoFiscal           	| 1-1 	| 1 – Sim; 2 – Não                                                                                                                                                                           	| S  	| N   	| 1    	|
+| OptanteSimplesNacional    	| 1-1 	| true – Sim; false – Não                                                                                                                                                                           	| S  	| B   	| 1    	|
+| IncentivoFiscal           	| 1-1 	| true – Sim; false – Não                                                                                                                                                                           	| S  	| B   	| 1    	|
 
 ### Identificação do Tomador do Serviço:
 
