@@ -113,9 +113,9 @@
       "regimeEspTribut":""
     },
     "tomador":{
-      "identificacao":"",
+      "identificacaoTomador":"",
       "nif":"",
-      "nomeRazao":"",
+      "nomeRazaoTomador":"",
       "logEnd":"",
       "numEnd":"",
       "compEnd":"",
@@ -128,9 +128,9 @@
       "tel":""
     },
     "intermediario":{
-      "identificacao":"",
-      "nomeRazao":"",
-      "cidade":""
+      "identificacaoIntermed":"",
+      "nomeRazaoIntermed":"",
+      "cidadeIntermed":""
     },
     "constCivil":{
       "codObra":"",
@@ -186,9 +186,9 @@
 
 | Informação                 	| O.C 	| Descrição                                                                                                           	| Ob 	| Tip 	| Tam 	|
 |----------------------------	|-----	|---------------------------------------------------------------------------------------------------------------------	|----	|-----	|-----	|
-| identificacao        	| 0-1 	| CPF/CNPJ do tomador do serviço. Obrigatório para CNPJ                                                               	| N  	| C   	| 14  	|
+| identificacaoTomador 	| 0-1 	| CPF/CNPJ do tomador do serviço. Obrigatório para CNPJ                                                               	| N  	| C   	| 14  	|
 | nif                 	| 0-1 	| Este elemento só deverá ser preenchido para tomadores não residentes no Brasil                                      	| N  	| C   	| 40  	|
-| nomeRazao         	| 0-1 	| Nome / Razão Social do tomador                                                                                      	| N  	| C   	| 150 	|
+| nomeRazaoTomador     	| 0-1 	| Nome / Razão Social do tomador                                                                                      	| N  	| C   	| 150 	|
 | logEnd            	| 0-1 	| Tipo e nome do logradouro (Av.., Rua..., ...)                                                                       	| N  	| C   	| 125 	|
 | numEnd      	| 0-1 	| Número do Imóvel                                                                                                    	| N  	| C   	| 10  	|
 | compEnd 	| 0-1 	| Complemento do endereço do tomador                                                                                  	| N  	| C   	| 60  	|
@@ -204,9 +204,9 @@
 
 | Informação                      	| O.C 	| Descrição                                                                   	| Ob 	| Tip 	| Tam 	|
 |---------------------------------	|-----	|-----------------------------------------------------------------------------	|----	|-----	|-----	|
-| identificacao        	| 0-1 	| Número do CPF/CNPJ do intermediário do serviço                              	| N  	| C   	| 14  	|
-| nomeRazao        	| 0-1 	| Nome ou Razão Social de intermediário do serviço                            	| N  	| C   	| 150 	|
-| cidade             	| 0-1 	| Código do município onde o intermediário está estabelecido (Tabela do IBGE) 	| N  	| N   	| 7   	|
+| identificacaoIntermed      	| 0-1 	| Número do CPF/CNPJ do intermediário do serviço                              	| N  	| C   	| 14  	|
+| nomeRazaoIntermed    	| 0-1 	| Nome ou Razão Social de intermediário do serviço                            	| N  	| C   	| 150 	|
+| cidadeIntermed       	| 0-1 	| Código do município onde o intermediário está estabelecido (Tabela do IBGE) 	| N  	| N   	| 7   	|
 
 ### Detalhamento Específico da Construção Civil:
 
