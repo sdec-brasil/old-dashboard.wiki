@@ -222,8 +222,12 @@
 | Informação            		| Descrição                                                                                        	
 |-----------------------		|--------------------------------------------------------------------------------------------------	
 | NumeroNFSD           		    | Diz respeito à identificação única da transação na Blockchain que originou a nota.                
-| NumeroBlocoNFSD           	| Diz respeito ao número do bloco onde a transação foi incluída. 
-| DataEmissaoNFSD       		| Data/Hora da emissão da NFS-e (AAAA-MM-DDTHH:mm:ss), segundo consta na Blockchain.
+| blocoConfirmacao           	| Diz respeito ao número do bloco onde a transação foi incluída. 
+| dataBlocoConfirmacao       		| Data/Hora da emissão da NFS-e (AAAA-MM-DDTHH:mm:ss), segundo consta na Blockchain.
 | AssinaturaPrestador           | Assinatura digital com a chave privada associada ao endereço público que identifica o prestador.                                                   
 
+## Dados Adicionados pela Lógica de Negócio:
+| Informação            		| Descrição                                                                                        	
+|-----------------------		|--------------------------------------------------------------------------------------------------	
+| estado           		    | Diz respeito ao estado da nota. As opções são: 0 - pendente, 1 - atrasado, 2 - pago, 3 - substituida, 4 - dados inconsistentes.
 ---------------------------------------------------------------
