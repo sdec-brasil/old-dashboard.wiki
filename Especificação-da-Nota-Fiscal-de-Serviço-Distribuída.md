@@ -220,8 +220,7 @@
 ## Dados extraídos da Blockchain que complementam a NFSD:
 
 | Informação            		| Descrição                                                                                        	
-|-----------------------		|--------------------------------------------------------------------------------------------------	
-| NumeroNFSD           		    | Diz respeito à identificação única da transação na Blockchain que originou a nota.                
+|-----------------------		|--------------------------------------------------------------------------------------------------              
 | blocoConfirmacao           	| Diz respeito ao número do bloco onde a transação foi incluída. 
 | dataBlocoConfirmacao       		| Data/Hora da emissão da NFS-e (AAAA-MM-DDTHH:mm:ss), segundo consta na Blockchain.
 | AssinaturaPrestador           | Assinatura digital com a chave privada associada ao endereço público que identifica o prestador.                                                   
