@@ -112,7 +112,8 @@
       "codCnae":"",
       "codNBS":"",
       "numProcesso":"",
-      "regimeEspTribut":""
+      "regimeEspTribut":"",
+      "optanteSimplesNacional":"",
     },
     "tomador":{
       "identificacaoTomador":"",
