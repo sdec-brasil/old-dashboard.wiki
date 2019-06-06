@@ -66,7 +66,7 @@
 
 | Informação | O.C | Descrição | Ob | Tip | Tam |
 |---------------------|-----|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----|-----|------|
-| MunicipioIncidencia | 1-1 | Código do município onde é a incidência do imposto e que coletará o ISS | N | N | 7 |
+| prefeituraIncidencia | 1-1 | Código de município da prefeitura onde é a incidência do imposto e que coletará o ISS | N | N | 7 |
 | ValorServicos | 1-1 | Valor dos serviços em centavos | S | N | 15,2 |
 | BaseCalculo | 1-1 | (ValorServicos – ValorDeducoes – DescontoIncondicionado) em centavos | S | N | 15,2 |
 | ItemListaServico | 1-1 | Código do serviço prestado Item da LC 116/2003 | S | C | 5 |
@@ -83,7 +83,7 @@
   "json":{
     "emissor":"",
     "prestacao":{
-      "codMunicipioIncidencia":"",
+      "prefeituraIncidencia":"",
       "competencia":"",
       "baseCalculo":"",
       "aliqServicos":"",
