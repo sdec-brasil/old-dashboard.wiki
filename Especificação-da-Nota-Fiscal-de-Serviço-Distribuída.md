@@ -106,7 +106,7 @@
       "valIr":"",
       "valCsll":"",
       "outrasRetencoes":"",
-      "valtotalTributos":"",
+      "valTotalTributos":"",
       "descontoIncond":"",
       "descontoCond":"",
       "codCnae":"",
@@ -166,7 +166,7 @@
 | valIr                   	| 0-1 	| Valor da retenção do IR em centavos Informação declaratória                                                                                                                                      	| N  	| N   	| 15,2 	|
 | valCsll                 	| 0-1 	| Valor da retenção do CSLL em centavos Informação declaratória                                                                                                                                    	| N  	| N   	| 15,2 	|
 | outrasRetencoes           	| 0-1 	| Outras retenções na Fonte. Informação declaratória                                                                                                                                         	| N  	| N   	| 15,2 	|
-| valtotalTributos            	| 0-1 	| Valor total aproximado dos tributos federais, estaduais e municipais, em conformidade com o artigo 1o da Lei no 12.741/2012 (em centavos)             	| N  	| N   	| 15,2 	|
+| valTotalTributos            	| 0-1 	| Valor total aproximado dos tributos federais, estaduais e municipais, em conformidade com o artigo 1o da Lei no 12.741/2012 (em centavos)             	| N  	| N   	| 15,2 	|
 | valIss                  	| 0-1 	| Valor do ISS devido em centavos                                                                                                                                                                  	| N  	| N   	| 15,2 	|
 | aliqServicos                  	| 0-1 	| Alíquota do serviço prestado                                                                                                                                                               	| N  	| N   	| 15,2 	|
 | descontoIncond    	| 0-1 	| Valor do desconto incondicionado                                                                                                                                                           	| N  	| N   	| 15,2 	|
