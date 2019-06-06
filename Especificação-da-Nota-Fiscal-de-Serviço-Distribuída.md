@@ -182,8 +182,8 @@
 | codTributMunicipio       	| 0-1 	| Código do município onde é a incidência do imposto (Tabela do IBGE)                                                                                                                        	| N  	| N   	| 7    	|
 | numProcesso            	| 0-1 	| Número do processo judicial ou administrativo de suspensão da exigibilidade. Obrigatório e informado somente quando declarada a suspensão da exigibilidade do tributo                      	| N  	| C   	| 30   	|
 | regimeEspTribut  	| 0-1 	| 1 – Microempresa Municipal; 2 – Estimativa; 3 – Sociedade de Profissionais; 4 – Cooperativa; 5 – Microempresário Individual (MEI); 6 – Microempresário e Empresa de Pequeno Porte (ME EPP) 	| N  	| N   	| 2    	|
-| OptanteSimplesNacional    	| 1-1 	| true – Sim; false – Não                                                                                                                                                                           	| S  	| B   	| 1    	|
-| IncentivoFiscal           	| 1-1 	| true – Sim; false – Não                                                                                                                                                                           	| S  	| B   	| 1    	|
+| optanteSimplesNacional    	| 1-1 	| true – Sim; false – Não                                                                                                                                                                           	| S  	| B   	| 1    	|
+| incentivoFiscal           	| 1-1 	| true – Sim; false – Não                                                                                                                                                                           	| S  	| B   	| 1    	|
 
 ### Identificação do Tomador do Serviço:
 
