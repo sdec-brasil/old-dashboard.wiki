@@ -35,8 +35,7 @@
 | cepEnd                 	| 1-1 	| Número do CEP                                                                                                         	| S  	| C   	| 8   	|
 | email               	| 0-1 	| E-mail do prestador                                                                                                   	| N  	| C   	| 80  	|
 | tel            	| 0-1 	| Número do telefone do prestador                                                                                       	| N  	| C   	| 20  	|
-| tipoIdentificacao    	| 1-1 	| 1 - Para CPF, 2 - Para CNPJ                                                                            	| S  	| C   	| 1  	|
-| identificacao        	| 1-1 	| Número do CPF/CNPJ do Prestador do Serviço                                                                            	| S  	| C   	| 14  	|
+| cnpj        	| 1-1 	| Número do CNPJ do Prestador do Serviço                                                                            	| S  	| C   	| 14  	|
 | endBlock            	| 1-1 	| Endereço Público da Empresa no Sistema para emissão de NFSD                                                                            	| S  	| C   	| 38  	|
 
 ```
@@ -44,8 +43,7 @@
   "json": {
     "razao": "",
     "fantasia": "",
-    "tipoIdentificacao": "",
-    "identificacao": "",
+    "cnpj": "",
     "logEnd": "",
     "numEnd": "",
     "compEnd": "",
