@@ -82,7 +82,7 @@
     "emissor":"",
     "prestacao":{
       "prefeituraIncidencia":"",
-      "competencia":"",
+      "dataIncidencia":"",
       "baseCalculo":"",
       "aliqServicos":"",
       "codServico":"",
@@ -155,7 +155,7 @@
 | Informação                	| O.C 	| Descrição                                                                                                                                                                                  	| Ob 	| Tip 	| Tam  	|
 |---------------------------	|-----	|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|----	|-----	|------	|
 | emissor               	| 1-1 	| Endereço Público da Empresa que está emitindo a nota                                                                                                                                          	| S  	| C   	| 38    	|
-| competencia               	| 1-1 	| Dia, mês e ano da prestação de serviço (AAAAMMDD)                                                                                                                                          	| S  	| D   	| 0    	|
+| dataIncidencia               	| 1-1 	| Dia, mês e ano da prestação de serviço (AAAAMMDD)                                                                                                                                          	| S  	| D   	| 0    	|
 | valServicos             	| 1-1 	| Valor dos serviços em centavos                                                                                                                                                                   	| S  	| N   	| 15,2 	|
 | valDeducoes             	| 0-1 	| Valor das deduções para Redução da Base de Cálculo em centavos                                                                                                                                   	| N  	| N   	| 15,2 	|
 | valPis                  	| 0-1 	| Valor da retenção do PIS em centavos Informação declaratória                                                                                                                                     	| N  	| N   	| 15,2 	|
